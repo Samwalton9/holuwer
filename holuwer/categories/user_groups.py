@@ -9,7 +9,7 @@ FUNCTIONARY_WIKIS_PATH = settings.CONFIG_DIR / "functionary_wikis.toml"
 
 
 class GroupMemberCount(Category):
-    max_per_game = 1
+    max_per_game = 2
     pool_size = 3
 
     def __init__(self, group, group_label):

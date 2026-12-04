@@ -117,6 +117,13 @@ def build_game(game_date):
     )
     categories = all_categories()
     category_limits = {category.key: category.max_per_game for category in categories}
+    # Each pair uses two facts. Stop early if the limits cannot fill a game.
+    fact_capacity = sum(category.max_per_game for category in categories)
+    if fact_capacity < 2 * settings.PAIRS_PER_GAME:
+        raise RuntimeError(
+            f"The category limits allow only {fact_capacity} facts;"
+            f" a game needs {2 * settings.PAIRS_PER_GAME}"
+        )
 
     facts = []
     seen_labels = set()

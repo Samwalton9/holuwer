@@ -10,7 +10,7 @@ API_FALLBACK_MAX_ENTRIES = 20000
 
 
 class LogActionCount(Category):
-    max_per_game = 1
+    max_per_game = 3
     pool_size = 3
 
     def __init__(self, log_type, log_action, label_template):
