@@ -1,0 +1,8 @@
+# Facts that cannot be fetched automatically. Each entry needs a unique key,
+# a label and an integer value. The game ignores an entry without a value.
+
+[[fact]]
+key = "discord_cabal_admins"
+label = "Admins in the Discord cabal"
+value = 308
+source_url = ""

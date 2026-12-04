@@ -1,0 +1,38 @@
+"""The interface that each category of fact implements."""
+
+from dataclasses import asdict, dataclass
+
+
+@dataclass(frozen=True)
+class Fact:
+    category: str
+    label: str
+    value: int
+    source_url: str
+    note: str = ""
+
+    def to_dict(self):
+        return asdict(self)
+
+
+@dataclass
+class GenerationContext:
+    api: object
+    wikis: object
+    rng: object
+    year: int
+
+
+class Category:
+    """A kind of fact. Subclasses set the attributes and implement sample()."""
+
+    key = ""
+    # The maximum number of facts from this category in one game.
+    max_per_game = 1
+    # The number of facts to sample for the pool. A larger pool gives
+    # the pairing step more choice.
+    pool_size = 1
+
+    def sample(self, context):
+        """Return one Fact, or None if this attempt found no usable fact."""
+        raise NotImplementedError

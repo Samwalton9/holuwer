@@ -1,0 +1,21 @@
+# Wikis that the CheckUser and Oversighter categories pick from.
+# About 10% of each list have no local holders, so a zero comes up sometimes.
+# The counts come live from the API, so this list only needs a check now and then.
+
+checkuser = [
+    "enwiki", "dewiki", "frwiki", "jawiki", "ruwiki", "itwiki", "eswiki", "plwiki",
+    "ptwiki", "fawiki", "hewiki", "ukwiki", "arwiki", "cswiki", "svwiki", "fiwiki",
+    "nlwiki", "idwiki", "kowiki", "trwiki", "huwiki", "cawiki", "viwiki", "dawiki",
+    "srwiki", "simplewiki", "bnwiki", "thwiki", "slwiki", "commonswiki",
+    "wikidatawiki", "metawiki", "specieswiki", "enwiktionary",
+    # No local CheckUsers (December 2026).
+    "zhwiki", "nowiki", "rowiki", "elwiki",
+]
+
+suppress = [
+    "enwiki", "dewiki", "frwiki", "jawiki", "ruwiki", "itwiki", "eswiki", "plwiki",
+    "ptwiki", "zhwiki", "fawiki", "ukwiki", "fiwiki", "idwiki", "kowiki", "trwiki",
+    "simplewiki", "bnwiki", "commonswiki", "wikidatawiki", "metawiki",
+    # No local Oversighters (December 2026).
+    "hewiki", "nlwiki",
+]

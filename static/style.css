@@ -1,0 +1,126 @@
+body {
+	margin: 0;
+	background-color: var( --background-color-base, #fff );
+	color: var( --color-base, #202122 );
+	font-family: var( --font-family-system-sans, sans-serif );
+}
+
+a {
+	color: var( --color-progressive, #36c );
+}
+
+a:visited {
+	color: var( --color-visited, #6a60b0 );
+}
+
+.holuwer {
+	max-width: 720px;
+	margin: 0 auto;
+	padding: 16px;
+}
+
+.holuwer-header {
+	margin-bottom: 32px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid var( --border-color-subtle, #c8ccd1 );
+	text-align: center;
+}
+
+.holuwer-header h1 {
+	margin-bottom: 0;
+}
+
+.holuwer-progress {
+	color: var( --color-subtle, #54595d );
+	text-align: center;
+}
+
+.holuwer-options {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+@media ( max-width: 480px ) {
+	.holuwer-options {
+		grid-template-columns: 1fr;
+	}
+}
+
+.holuwer-option {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	justify-content: center;
+	min-height: 140px;
+	padding: 16px;
+	border: 2px solid var( --border-color-base, #a2a9b1 );
+	border-radius: var( --border-radius-base, 2px );
+	background-color: var( --background-color-base, #fff );
+	color: inherit;
+	font: inherit;
+	font-size: 1.1em;
+	text-align: center;
+	cursor: pointer;
+}
+
+.holuwer-option:hover:enabled {
+	border-color: var( --border-color-progressive, #36c );
+}
+
+.holuwer-option:disabled {
+	cursor: default;
+}
+
+.holuwer-option--chosen {
+	border-color: var( --border-color-destructive, #d73333 );
+	background-color: var( --background-color-error-subtle, #ffe9e5 );
+}
+
+.holuwer-option--larger {
+	border-color: var( --border-color-success, #099979 );
+	background-color: var( --background-color-success-subtle, #dff2eb );
+}
+
+.holuwer-option__value {
+	font-size: 1.8em;
+	font-weight: bold;
+}
+
+.holuwer-option__note {
+	color: var( --color-subtle, #54595d );
+	font-size: 0.8em;
+}
+
+.holuwer-sources {
+	font-size: 0.9em;
+}
+
+.holuwer-next {
+	text-align: center;
+}
+
+.holuwer-results {
+	text-align: center;
+}
+
+.holuwer-share {
+	display: block;
+	width: fit-content;
+	margin: 0 auto 16px;
+	padding: 12px;
+	background-color: var( --background-color-neutral-subtle, #f8f9fa );
+	text-align: left;
+}
+
+.holuwer-stats {
+	color: var( --color-subtle, #54595d );
+}
+
+.holuwer-footer {
+	margin-top: 32px;
+	color: var( --color-subtle, #54595d );
+	font-size: 0.85em;
+	text-align: center;
+}
