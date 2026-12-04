@@ -11,6 +11,9 @@ class Fact:
     value: int
     source_url: str
     note: str = ""
+    # True for a Wikipedia that most players do not know. Facts that do not
+    # come from one wiki are never obscure.
+    from_obscure_wiki: bool = False
 
     def to_dict(self):
         return asdict(self)

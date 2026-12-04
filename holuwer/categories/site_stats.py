@@ -20,6 +20,7 @@ class ArticleCount(Category):
             label=f"Articles on {wiki.name}",
             value=articles,
             source_url=wiki.page_url("Special:Statistics"),
+            from_obscure_wiki=context.wikis.is_obscure(wiki),
         )
 
 
@@ -41,6 +42,7 @@ class ActiveAdmins(Category):
                 label=f"Active administrators on {wiki.name}",
                 value=sum(1 for _ in active_admins),
                 source_url=wiki.page_url("Special:ActiveUsers") + "?groups=sysop",
+                from_obscure_wiki=context.wikis.is_obscure(wiki),
                 note="Administrators who made an edit or action in the last 30 days.",
             )
         return None

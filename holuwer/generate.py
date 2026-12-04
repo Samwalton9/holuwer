@@ -35,6 +35,8 @@ def is_fair_pair(first_fact, second_fact):
         first_fact.value != second_fact.value
         and first_fact.label != second_fact.label
         and pair_ratio(first_fact, second_fact) <= MAX_PAIR_RATIO
+        # Players should know at least one of the two wikis.
+        and not (first_fact.from_obscure_wiki and second_fact.from_obscure_wiki)
     )
 
 

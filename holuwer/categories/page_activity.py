@@ -61,6 +61,7 @@ class SandboxEditCount(Category):
             label=f"Edits to the sandbox on {wiki.name} in the last {SANDBOX_PERIOD_DAYS} days",
             value=revision_count,
             source_url=wiki.page_url(pages[0]["title"]) + "?action=history",
+            from_obscure_wiki=context.wikis.is_obscure(wiki),
         )
 
     def _sandbox_titles(self, context):

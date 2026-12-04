@@ -38,6 +38,7 @@ class LogActionCount(Category):
             label=self.label_template.format(wiki=wiki.name, year=context.year),
             value=entry_count,
             source_url=wiki.page_url(f"Special:Log/{self.log_type}"),
+            from_obscure_wiki=context.wikis.is_obscure(wiki),
         )
 
     def _count_with_api(self, context, wiki, year_start):

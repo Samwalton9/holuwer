@@ -35,6 +35,7 @@ class EnabledEditFilterCount(Category):
                 label=f"Enabled edit filters on {wiki.name}",
                 value=filter_count,
                 source_url=wiki.page_url("Special:AbuseFilter"),
+                from_obscure_wiki=context.wikis.is_obscure(wiki),
             )
         return None
 
@@ -61,4 +62,5 @@ class ExpiringProtectionCount(Category):
             label=f"Pages on {wiki.name} whose protection expires in the next {PROTECTION_EXPIRY_PERIOD_DAYS} days",
             value=page_count,
             source_url=wiki.page_url("Special:ProtectedPages"),
+            from_obscure_wiki=context.wikis.is_obscure(wiki),
         )

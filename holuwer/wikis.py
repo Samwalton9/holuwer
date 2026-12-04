@@ -21,6 +21,10 @@ PROJECT_NAMES = {
 }
 
 # The sitematrix gives wrong or vague names for some special wikis.
+# Wikipedias outside this many of the most active are "obscure". A pair
+# cannot have obscure wikis on both sides.
+WELL_KNOWN_WIKIPEDIAS_COUNT = 50
+
 SPECIAL_WIKI_NAMES = {
     "commonswiki": "Wikimedia Commons",
     "metawiki": "Meta-Wiki",
@@ -116,11 +120,12 @@ class ApiClient:
 
 
 class WikiDirectory:
-    """The list of wikis, with lookups and a cache of article counts."""
+    """The list of wikis, with lookups and a cache of active user counts."""
 
     def __init__(self, api, wikis):
         self.api = api
         self.by_dbname = {wiki.dbname: wiki for wiki in wikis}
+        self._loaded_active_user_counts = None
 
     def get(self, dbname):
         return self.by_dbname.get(dbname)
@@ -134,9 +139,18 @@ class WikiDirectory:
         Active users are a better measure than articles, because bots made
         most of the articles on some wikis with small communities.
         """
-        active_user_counts = self._active_user_counts()
+        if self._loaded_active_user_counts is None:
+            self._loaded_active_user_counts = self._active_user_counts()
+        active_user_counts = self._loaded_active_user_counts
         ranked = sorted(self.wikipedias(), key=lambda wiki: active_user_counts.get(wiki.dbname, 0), reverse=True)
         return ranked[:count]
+
+    def is_obscure(self, wiki):
+        """Return True for a Wikipedia outside the most active ones.
+
+        Other projects, for example Commons and Wikidata, are never obscure.
+        """
+        return wiki.project == "wiki" and wiki not in self.most_active_wikipedias(WELL_KNOWN_WIKIPEDIAS_COUNT)
 
     def _active_user_counts(self):
         cache_path = settings.DATA_DIR / "wikipedia_activity.json"

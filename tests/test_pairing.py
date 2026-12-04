@@ -5,8 +5,8 @@ from holuwer.categories.base import Fact
 from holuwer.generate import choose_pairs, is_fair_pair
 
 
-def make_fact(category, label, value):
-    return Fact(category=category, label=label, value=value, source_url="")
+def make_fact(category, label, value, from_obscure_wiki=False):
+    return Fact(category=category, label=label, value=value, source_url="", from_obscure_wiki=from_obscure_wiki)
 
 
 class IsFairPairTest(unittest.TestCase):
@@ -18,6 +18,12 @@ class IsFairPairTest(unittest.TestCase):
 
     def test_accepts_zero_with_small_value(self):
         self.assertTrue(is_fair_pair(make_fact("a", "A", 0), make_fact("b", "B", 3)))
+
+    def test_rejects_two_obscure_wikis(self):
+        self.assertFalse(is_fair_pair(make_fact("a", "A", 10, True), make_fact("b", "B", 12, True)))
+
+    def test_accepts_one_obscure_wiki(self):
+        self.assertTrue(is_fair_pair(make_fact("a", "A", 10, True), make_fact("b", "B", 12)))
 
     def test_rejects_zero_with_large_value(self):
         self.assertFalse(is_fair_pair(make_fact("a", "A", 0), make_fact("b", "B", 50)))

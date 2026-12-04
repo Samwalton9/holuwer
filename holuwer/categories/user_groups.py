@@ -29,4 +29,5 @@ class GroupMemberCount(Category):
             label=f"{self.group_label} on {wiki.name}",
             value=sum(1 for _ in members),
             source_url=wiki.page_url(f"Special:ListUsers/{self.group}"),
+            from_obscure_wiki=context.wikis.is_obscure(wiki),
         )
