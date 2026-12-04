@@ -1,9 +1,9 @@
-"""Facts that count log entries this year on one of the largest Wikipedias."""
+"""Facts that count log entries this year on one of the most active Wikipedias."""
 
 from .. import replicas
 from .base import Category, Fact
 
-LARGEST_WIKIPEDIAS_COUNT = 100
+MOST_ACTIVE_WIKIPEDIAS_COUNT = 100
 # Outside Toolforge the API is the fallback. Stop after this many entries,
 # because a count from a large wiki takes too many requests.
 API_FALLBACK_MAX_ENTRIES = 20000
@@ -20,7 +20,7 @@ class LogActionCount(Category):
         self.key = f"log_{log_type}_{log_action}"
 
     def sample(self, context):
-        wiki = context.rng.choice(context.wikis.largest_wikipedias(LARGEST_WIKIPEDIAS_COUNT))
+        wiki = context.rng.choice(context.wikis.most_active_wikipedias(MOST_ACTIVE_WIKIPEDIAS_COUNT))
         year_start = f"{context.year}0101000000"
         if replicas.is_available():
             entry_count = replicas.query_scalar(

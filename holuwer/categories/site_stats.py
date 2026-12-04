@@ -3,8 +3,8 @@
 from .base import Category, Fact
 
 ATTEMPTS_PER_SAMPLE = 10
-# Pick only from the largest Wikipedias, so that most players know the wiki.
-LARGEST_WIKIPEDIAS_COUNT = 150
+# Pick only from the most active Wikipedias, so that most players know the wiki.
+MOST_ACTIVE_WIKIPEDIAS_COUNT = 150
 
 
 class ArticleCount(Category):
@@ -13,7 +13,7 @@ class ArticleCount(Category):
     pool_size = 6
 
     def sample(self, context):
-        wiki = context.rng.choice(context.wikis.largest_wikipedias(LARGEST_WIKIPEDIAS_COUNT))
+        wiki = context.rng.choice(context.wikis.most_active_wikipedias(MOST_ACTIVE_WIKIPEDIAS_COUNT))
         articles = context.api.site_statistics(wiki)["articles"]
         return Fact(
             category=self.key,
@@ -30,7 +30,7 @@ class ActiveAdmins(Category):
 
     def sample(self, context):
         for _ in range(ATTEMPTS_PER_SAMPLE):
-            wiki = context.rng.choice(context.wikis.largest_wikipedias(LARGEST_WIKIPEDIAS_COUNT))
+            wiki = context.rng.choice(context.wikis.most_active_wikipedias(MOST_ACTIVE_WIKIPEDIAS_COUNT))
             if context.api.site_statistics(wiki)["admins"] == 0:
                 continue
             active_admins = context.api.query_all(

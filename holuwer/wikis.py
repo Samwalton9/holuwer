@@ -28,7 +28,7 @@ SPECIAL_WIKI_NAMES = {
     "wikidatawiki": "Wikidata",
 }
 
-SIZE_CACHE_MAX_AGE = timedelta(days=7)
+ACTIVITY_CACHE_MAX_AGE = timedelta(days=7)
 
 
 class ApiError(RuntimeError):
@@ -128,29 +128,34 @@ class WikiDirectory:
     def wikipedias(self):
         return [wiki for wiki in self.by_dbname.values() if wiki.project == "wiki"]
 
-    def largest_wikipedias(self, count):
-        article_counts = self._article_counts()
-        ranked = sorted(self.wikipedias(), key=lambda wiki: article_counts.get(wiki.dbname, 0), reverse=True)
+    def most_active_wikipedias(self, count):
+        """Return the Wikipedias with the most active users.
+
+        Active users are a better measure than articles, because bots made
+        most of the articles on some wikis with small communities.
+        """
+        active_user_counts = self._active_user_counts()
+        ranked = sorted(self.wikipedias(), key=lambda wiki: active_user_counts.get(wiki.dbname, 0), reverse=True)
         return ranked[:count]
 
-    def _article_counts(self):
-        cache_path = settings.DATA_DIR / "wikipedia_sizes.json"
+    def _active_user_counts(self):
+        cache_path = settings.DATA_DIR / "wikipedia_activity.json"
         if cache_path.exists():
             cached = json.loads(cache_path.read_text())
             fetched_at = datetime.fromisoformat(cached["fetched_at"])
-            if datetime.now(timezone.utc) - fetched_at < SIZE_CACHE_MAX_AGE:
-                return cached["article_counts"]
+            if datetime.now(timezone.utc) - fetched_at < ACTIVITY_CACHE_MAX_AGE:
+                return cached["active_user_counts"]
 
         # Send one request at a time, as the API etiquette asks.
-        article_counts = {}
+        active_user_counts = {}
         for wiki in self.wikipedias():
             try:
-                article_counts[wiki.dbname] = self.api.site_statistics(wiki)["articles"]
+                active_user_counts[wiki.dbname] = self.api.site_statistics(wiki)["activeusers"]
             except (OSError, RuntimeError):
                 continue
         cache_path.parent.mkdir(parents=True, exist_ok=True)
         cache_path.write_text(json.dumps({
             "fetched_at": datetime.now(timezone.utc).isoformat(),
-            "article_counts": article_counts,
+            "active_user_counts": active_user_counts,
         }))
-        return article_counts
+        return active_user_counts

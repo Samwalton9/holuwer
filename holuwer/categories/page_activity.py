@@ -8,7 +8,7 @@ from .base import Category, Fact, mediawiki_timestamp
 ANI_NAMESPACE = 4
 ANI_TITLE = "Administrators'_noticeboard/Incidents"
 SANDBOX_WIKIDATA_ITEM = "Q3938"
-SANDBOX_LARGEST_WIKIPEDIAS_COUNT = 30
+SANDBOX_MOST_ACTIVE_WIKIPEDIAS_COUNT = 30
 SANDBOX_PERIOD_DAYS = 7
 
 
@@ -42,7 +42,7 @@ class SandboxEditCount(Category):
             return None
         sandbox_titles = self._sandbox_titles(context)
         candidate_wikis = [
-            wiki for wiki in context.wikis.largest_wikipedias(SANDBOX_LARGEST_WIKIPEDIAS_COUNT)
+            wiki for wiki in context.wikis.most_active_wikipedias(SANDBOX_MOST_ACTIVE_WIKIPEDIAS_COUNT)
             if wiki.dbname in sandbox_titles
         ]
         wiki = context.rng.choice(candidate_wikis)

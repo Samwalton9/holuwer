@@ -1,4 +1,4 @@
-"""Facts about the protections and edit filters of one of the largest Wikipedias."""
+"""Facts about the protections and edit filters of one of the most active Wikipedias."""
 
 from datetime import timedelta
 
@@ -6,7 +6,7 @@ from .. import replicas
 from ..wikis import ApiError
 from .base import Category, Fact, mediawiki_timestamp
 
-LARGEST_WIKIPEDIAS_COUNT = 100
+MOST_ACTIVE_WIKIPEDIAS_COUNT = 100
 ATTEMPTS_PER_SAMPLE = 5
 PROTECTION_EXPIRY_PERIOD_DAYS = 7
 
@@ -18,7 +18,7 @@ class EnabledEditFilterCount(Category):
 
     def sample(self, context):
         for _ in range(ATTEMPTS_PER_SAMPLE):
-            wiki = context.rng.choice(context.wikis.largest_wikipedias(LARGEST_WIKIPEDIAS_COUNT))
+            wiki = context.rng.choice(context.wikis.most_active_wikipedias(MOST_ACTIVE_WIKIPEDIAS_COUNT))
             # The list includes private filters, but not their details.
             enabled_filters = context.api.query_all(
                 wiki.api_url, "abusefilters", abfshow="enabled|!deleted", abfprop="id", abflimit="max"
@@ -47,7 +47,7 @@ class ExpiringProtectionCount(Category):
     def sample(self, context):
         if not replicas.is_available():
             return None
-        wiki = context.rng.choice(context.wikis.largest_wikipedias(LARGEST_WIKIPEDIAS_COUNT))
+        wiki = context.rng.choice(context.wikis.most_active_wikipedias(MOST_ACTIVE_WIKIPEDIAS_COUNT))
         period_end = context.generated_at + timedelta(days=PROTECTION_EXPIRY_PERIOD_DAYS)
         # pr_expiry is "infinity" for protections that do not expire. That
         # value sorts after every timestamp, so the range leaves it out.
