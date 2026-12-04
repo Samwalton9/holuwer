@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timezone
 from unittest import mock
 
-from holuwer.categories import global_actions
+from holuwer.categories import global_actions, wiki_settings
 from holuwer.categories.base import GenerationContext, mediawiki_timestamp
 
 
@@ -56,6 +56,29 @@ class GlobalLogCountTest(unittest.TestCase):
         dbname, sql, params = query.call_args.args
         self.assertEqual(dbname, "metawiki")
         self.assertEqual(sql.count("%s"), len(params))
+
+
+class EnabledEditFilterCountTest(unittest.TestCase):
+    def test_skips_a_wiki_that_hides_its_filters(self):
+        hidden_wiki = mock.Mock(api_url="https://hidden.example/w/api.php")
+        hidden_wiki.name = "Hidden Wikipedia"
+        open_wiki = mock.Mock(api_url="https://open.example/w/api.php")
+        open_wiki.name = "Open Wikipedia"
+        open_wiki.page_url.return_value = ""
+
+        def query_all(api_url, *args, **kwargs):
+            if api_url == hidden_wiki.api_url:
+                raise wiki_settings.ApiError(api_url, {"code": "permissiondenied"})
+            yield from [{"id": 1}, {"id": 2}]
+
+        context = make_context()
+        context.rng = mock.Mock()
+        context.rng.choice.side_effect = [hidden_wiki, open_wiki]
+        context.wikis = mock.Mock()
+        context.api = mock.Mock()
+        context.api.query_all.side_effect = lambda api_url, *a, **k: query_all(api_url)
+        fact = wiki_settings.EnabledEditFilterCount().sample(context)
+        self.assertEqual((fact.label, fact.value), ("Enabled edit filters on Open Wikipedia", 2))
 
 
 if __name__ == "__main__":

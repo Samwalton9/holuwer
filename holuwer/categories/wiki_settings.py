@@ -3,9 +3,11 @@
 from datetime import timedelta
 
 from .. import replicas
+from ..wikis import ApiError
 from .base import Category, Fact, mediawiki_timestamp
 
 LARGEST_WIKIPEDIAS_COUNT = 100
+ATTEMPTS_PER_SAMPLE = 5
 PROTECTION_EXPIRY_PERIOD_DAYS = 7
 
 
@@ -15,17 +17,26 @@ class EnabledEditFilterCount(Category):
     pool_size = 3
 
     def sample(self, context):
-        wiki = context.rng.choice(context.wikis.largest_wikipedias(LARGEST_WIKIPEDIAS_COUNT))
-        # The list includes private filters, but not their details.
-        enabled_filters = context.api.query_all(
-            wiki.api_url, "abusefilters", abfshow="enabled|!deleted", abfprop="id", abflimit="max"
-        )
-        return Fact(
-            category=self.key,
-            label=f"Enabled edit filters on {wiki.name}",
-            value=sum(1 for _ in enabled_filters),
-            source_url=wiki.page_url("Special:AbuseFilter"),
-        )
+        for _ in range(ATTEMPTS_PER_SAMPLE):
+            wiki = context.rng.choice(context.wikis.largest_wikipedias(LARGEST_WIKIPEDIAS_COUNT))
+            # The list includes private filters, but not their details.
+            enabled_filters = context.api.query_all(
+                wiki.api_url, "abusefilters", abfshow="enabled|!deleted", abfprop="id", abflimit="max"
+            )
+            try:
+                filter_count = sum(1 for _ in enabled_filters)
+            except ApiError as error:
+                # Some wikis do not let anonymous users see their filters. Try another wiki.
+                if error.code == "permissiondenied":
+                    continue
+                raise
+            return Fact(
+                category=self.key,
+                label=f"Enabled edit filters on {wiki.name}",
+                value=filter_count,
+                source_url=wiki.page_url("Special:AbuseFilter"),
+            )
+        return None
 
 
 class ExpiringProtectionCount(Category):

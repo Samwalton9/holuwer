@@ -31,6 +31,12 @@ SPECIAL_WIKI_NAMES = {
 SIZE_CACHE_MAX_AGE = timedelta(days=7)
 
 
+class ApiError(RuntimeError):
+    def __init__(self, api_url, error):
+        super().__init__(f"API error from {api_url}: {error}")
+        self.code = error.get("code")
+
+
 @dataclass(frozen=True)
 class Wiki:
     dbname: str
@@ -66,7 +72,7 @@ class ApiClient:
                     raise
                 time.sleep(2 ** attempt)
         if "error" in body:
-            raise RuntimeError(f"API error from {api_url}: {body['error']}")
+            raise ApiError(api_url, body["error"])
         return body
 
     def query_all(self, api_url, list_name, **params):
