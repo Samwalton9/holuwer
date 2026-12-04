@@ -5,7 +5,7 @@
   {
    "left": {
     "category": "global_locks",
-    "label": "Global locks made by stewards in 2026",
+    "label": "Global locks in 2026",
     "value": 31544,
     "source_url": "https://meta.wikimedia.org/wiki/Special:Log/globalauth",
     "note": ""
@@ -156,7 +156,7 @@
    },
    "right": {
     "category": "global_blocks",
-    "label": "Global blocks made by stewards in 2026",
+    "label": "Global blocks in 2026",
     "value": 214,
     "source_url": "https://meta.wikimedia.org/wiki/Special:Log/gblblock",
     "note": ""

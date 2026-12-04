@@ -52,7 +52,7 @@ class GlobalLogCountTest(unittest.TestCase):
                 mock.patch.object(global_actions.replicas, "query_scalar", return_value=1234) as query:
             fact = global_actions.global_lock_count().sample(make_context())
         self.assertEqual(fact.value, 1234)
-        self.assertEqual(fact.label, "Global locks made by stewards in 2026")
+        self.assertEqual(fact.label, "Global locks in 2026")
         dbname, sql, params = query.call_args.args
         self.assertEqual(dbname, "metawiki")
         self.assertEqual(sql.count("%s"), len(params))

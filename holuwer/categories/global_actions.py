@@ -1,4 +1,4 @@
-"""Facts about global actions by stewards this year, from the Meta-Wiki logs."""
+"""Facts about global locks and blocks this year, from the Meta-Wiki logs."""
 
 import logging
 
@@ -36,7 +36,7 @@ class GlobalLogCount(Category):
             params.append(self.params_pattern)
         entry_count = replicas.query_scalar(META_DBNAME, sql, params)
         if entry_count == 0:
-            # Stewards make these actions every day, so a zero means that the query is wrong.
+            # These actions happen every day, so a zero means that the query is wrong.
             logger.warning("%s: the query found no log entries", self.key)
             return None
         return Fact(
@@ -52,7 +52,7 @@ def global_lock_count():
     # statuses. The PHP-serialized parameters put "added" before "removed".
     return GlobalLogCount(
         "global_locks",
-        "Global locks made by stewards in {year}",
+        "Global locks in {year}",
         "globalauth",
         ["setstatus"],
         params_pattern='%added";%"locked"%removed";%',
@@ -62,7 +62,7 @@ def global_lock_count():
 def global_block_count():
     return GlobalLogCount(
         "global_blocks",
-        "Global blocks made by stewards in {year}",
+        "Global blocks in {year}",
         "gblblock",
         ["gblock", "gblock2"],
     )
