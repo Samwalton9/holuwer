@@ -114,6 +114,7 @@ def build_game(game_date):
         wikis=WikiDirectory(api, api.open_wikis()),
         rng=rng,
         year=game_date.year,
+        generated_at=datetime.now(timezone.utc),
     )
     categories = all_categories()
     category_limits = {category.key: category.max_per_game for category in categories}

@@ -1,6 +1,7 @@
 """The interface that each category of fact implements."""
 
 from dataclasses import asdict, dataclass
+from datetime import datetime
 
 
 @dataclass(frozen=True)
@@ -21,6 +22,12 @@ class GenerationContext:
     wikis: object
     rng: object
     year: int
+    generated_at: datetime
+
+
+def mediawiki_timestamp(moment):
+    """Return a datetime in the 14-digit format that MediaWiki tables use."""
+    return moment.strftime("%Y%m%d%H%M%S")
 
 
 class Category:

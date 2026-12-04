@@ -2,25 +2,165 @@
  "date": "example",
  "generated_at": "2026-12-04T23:00:00+00:00",
  "pairs": [
-  {"left": {"category": "log_block_block", "label": "Blocks made on Bashkir Wikipedia in 2026", "value": 4, "source_url": "https://ba.wikipedia.org/wiki/Special:Log/block", "note": ""},
-   "right": {"category": "checkuser_count", "label": "CheckUsers on Bangla Wikipedia", "value": 3, "source_url": "https://bn.wikipedia.org/wiki/Special:ListUsers/checkuser", "note": ""}},
-  {"left": {"category": "article_count", "label": "Articles on Scots Wikipedia", "value": 34030, "source_url": "https://sco.wikipedia.org/wiki/Special:Statistics", "note": ""},
-   "right": {"category": "log_block_block", "label": "Blocks made on Korean Wikipedia in 2026", "value": 8481, "source_url": "https://ko.wikipedia.org/wiki/Special:Log/block", "note": ""}},
-  {"left": {"category": "active_admins", "label": "Active administrators on Komi Wikipedia", "value": 0, "source_url": "https://kv.wikipedia.org/wiki/Special:ActiveUsers?groups=sysop", "note": "Administrators who made an edit or action in the last 30 days."},
-   "right": {"category": "suppress_count", "label": "Oversighters on Ukrainian Wikipedia", "value": 3, "source_url": "https://uk.wikipedia.org/wiki/Special:ListUsers/suppress", "note": ""}},
-  {"left": {"category": "log_protect_protect", "label": "Pages protected on Hebrew Wikipedia in 2026", "value": 412, "source_url": "https://he.wikipedia.org/wiki/Special:Log/protect", "note": ""},
-   "right": {"category": "manual:discord_cabal_admins", "label": "Admins in the Discord cabal", "value": 308, "source_url": "", "note": ""}},
-  {"left": {"category": "article_count", "label": "Articles on Ossetic Wikipedia", "value": 21762, "source_url": "https://os.wikipedia.org/wiki/Special:Statistics", "note": ""},
-   "right": {"category": "log_delete_delete", "label": "Pages deleted on Persian Wikipedia in 2026", "value": 9204, "source_url": "https://fa.wikipedia.org/wiki/Special:Log/delete", "note": ""}},
-  {"left": {"category": "log_protect_protect", "label": "Pages protected on Vietnamese Wikipedia in 2026", "value": 708, "source_url": "https://vi.wikipedia.org/wiki/Special:Log/protect", "note": ""},
-   "right": {"category": "log_delete_delete", "label": "Pages deleted on Mazanderani Wikipedia in 2026", "value": 1130, "source_url": "https://mzn.wikipedia.org/wiki/Special:Log/delete", "note": ""}},
-  {"left": {"category": "active_admins", "label": "Active administrators on Nepali Wikipedia", "value": 3, "source_url": "https://ne.wikipedia.org/wiki/Special:ActiveUsers?groups=sysop", "note": "Administrators who made an edit or action in the last 30 days."},
-   "right": {"category": "checkuser_count", "label": "CheckUsers on Norwegian Wikipedia", "value": 0, "source_url": "https://no.wikipedia.org/wiki/Special:ListUsers/checkuser", "note": ""}},
-  {"left": {"category": "article_count", "label": "Articles on Kyrgyz Wikipedia", "value": 77791, "source_url": "https://ky.wikipedia.org/wiki/Special:Statistics", "note": ""},
-   "right": {"category": "article_count", "label": "Articles on Banyumasan Wikipedia", "value": 13980, "source_url": "https://map-bms.wikipedia.org/wiki/Special:Statistics", "note": ""}},
-  {"left": {"category": "log_block_block", "label": "Blocks made on Portuguese Wikipedia in 2026", "value": 7502, "source_url": "https://pt.wikipedia.org/wiki/Special:Log/block", "note": ""},
-   "right": {"category": "log_protect_protect", "label": "Pages protected on Polish Wikipedia in 2026", "value": 3155, "source_url": "https://pl.wikipedia.org/wiki/Special:Log/protect", "note": ""}},
-  {"left": {"category": "suppress_count", "label": "Oversighters on French Wikipedia", "value": 6, "source_url": "https://fr.wikipedia.org/wiki/Special:ListUsers/suppress", "note": ""},
-   "right": {"category": "active_admins", "label": "Active administrators on Odia Wikipedia", "value": 5, "source_url": "https://or.wikipedia.org/wiki/Special:ActiveUsers?groups=sysop", "note": "Administrators who made an edit or action in the last 30 days."}}
+  {
+   "left": {
+    "category": "global_locks",
+    "label": "Global locks made by stewards in 2026",
+    "value": 31544,
+    "source_url": "https://meta.wikimedia.org/wiki/Special:Log/globalauth",
+    "note": ""
+   },
+   "right": {
+    "category": "ani_revisions",
+    "label": "Edits to the English Wikipedia's Administrators' noticeboard/Incidents in 2026",
+    "value": 19870,
+    "source_url": "https://en.wikipedia.org/w/index.php?title=Wikipedia:Administrators%27_noticeboard/Incidents&action=history",
+    "note": ""
+   }
+  },
+  {
+   "left": {
+    "category": "article_count",
+    "label": "Articles on Scots Wikipedia",
+    "value": 34030,
+    "source_url": "https://sco.wikipedia.org/wiki/Special:Statistics",
+    "note": ""
+   },
+   "right": {
+    "category": "log_block_block",
+    "label": "Blocks made on Korean Wikipedia in 2026",
+    "value": 8481,
+    "source_url": "https://ko.wikipedia.org/wiki/Special:Log/block",
+    "note": ""
+   }
+  },
+  {
+   "left": {
+    "category": "active_admins",
+    "label": "Active administrators on Komi Wikipedia",
+    "value": 0,
+    "source_url": "https://kv.wikipedia.org/wiki/Special:ActiveUsers?groups=sysop",
+    "note": "Administrators who made an edit or action in the last 30 days."
+   },
+   "right": {
+    "category": "suppress_count",
+    "label": "Oversighters on Ukrainian Wikipedia",
+    "value": 3,
+    "source_url": "https://uk.wikipedia.org/wiki/Special:ListUsers/suppress",
+    "note": ""
+   }
+  },
+  {
+   "left": {
+    "category": "log_protect_protect",
+    "label": "Pages protected on Hebrew Wikipedia in 2026",
+    "value": 412,
+    "source_url": "https://he.wikipedia.org/wiki/Special:Log/protect",
+    "note": ""
+   },
+   "right": {
+    "category": "manual:discord_cabal_admins",
+    "label": "Admins in the Discord cabal",
+    "value": 308,
+    "source_url": "",
+    "note": ""
+   }
+  },
+  {
+   "left": {
+    "category": "article_count",
+    "label": "Articles on Ossetic Wikipedia",
+    "value": 21762,
+    "source_url": "https://os.wikipedia.org/wiki/Special:Statistics",
+    "note": ""
+   },
+   "right": {
+    "category": "log_delete_delete",
+    "label": "Pages deleted on Persian Wikipedia in 2026",
+    "value": 9204,
+    "source_url": "https://fa.wikipedia.org/wiki/Special:Log/delete",
+    "note": ""
+   }
+  },
+  {
+   "left": {
+    "category": "log_protect_protect",
+    "label": "Pages protected on Vietnamese Wikipedia in 2026",
+    "value": 708,
+    "source_url": "https://vi.wikipedia.org/wiki/Special:Log/protect",
+    "note": ""
+   },
+   "right": {
+    "category": "log_delete_delete",
+    "label": "Pages deleted on Mazanderani Wikipedia in 2026",
+    "value": 1130,
+    "source_url": "https://mzn.wikipedia.org/wiki/Special:Log/delete",
+    "note": ""
+   }
+  },
+  {
+   "left": {
+    "category": "expiring_protections",
+    "label": "Pages on Polish Wikipedia whose protection expires in the next 7 days",
+    "value": 23,
+    "source_url": "https://pl.wikipedia.org/wiki/Special:ProtectedPages",
+    "note": ""
+   },
+   "right": {
+    "category": "enabled_edit_filters",
+    "label": "Enabled edit filters on German Wikipedia",
+    "value": 125,
+    "source_url": "https://de.wikipedia.org/wiki/Special:AbuseFilter",
+    "note": ""
+   }
+  },
+  {
+   "left": {
+    "category": "article_count",
+    "label": "Articles on Kyrgyz Wikipedia",
+    "value": 77791,
+    "source_url": "https://ky.wikipedia.org/wiki/Special:Statistics",
+    "note": ""
+   },
+   "right": {
+    "category": "article_count",
+    "label": "Articles on Banyumasan Wikipedia",
+    "value": 13980,
+    "source_url": "https://map-bms.wikipedia.org/wiki/Special:Statistics",
+    "note": ""
+   }
+  },
+  {
+   "left": {
+    "category": "log_block_block",
+    "label": "Blocks made on Portuguese Wikipedia in 2026",
+    "value": 7502,
+    "source_url": "https://pt.wikipedia.org/wiki/Special:Log/block",
+    "note": ""
+   },
+   "right": {
+    "category": "log_protect_protect",
+    "label": "Pages protected on Polish Wikipedia in 2026",
+    "value": 3155,
+    "source_url": "https://pl.wikipedia.org/wiki/Special:Log/protect",
+    "note": ""
+   }
+  },
+  {
+   "left": {
+    "category": "sandbox_edits",
+    "label": "Edits to the sandbox on Spanish Wikipedia in the last 7 days",
+    "value": 96,
+    "source_url": "https://es.wikipedia.org/wiki/Wikipedia:Zona_de_pruebas?action=history",
+    "note": ""
+   },
+   "right": {
+    "category": "global_blocks",
+    "label": "Global blocks made by stewards in 2026",
+    "value": 214,
+    "source_url": "https://meta.wikimedia.org/wiki/Special:Log/gblblock",
+    "note": ""
+   }
+  }
  ]
 }

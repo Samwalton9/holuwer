@@ -9,7 +9,7 @@ LARGEST_WIKIPEDIAS_COUNT = 150
 
 class ArticleCount(Category):
     key = "article_count"
-    max_per_game = 4
+    max_per_game = 3
     pool_size = 6
 
     def sample(self, context):
@@ -25,7 +25,7 @@ class ArticleCount(Category):
 
 class ActiveAdmins(Category):
     key = "active_admins"
-    max_per_game = 4
+    max_per_game = 3
     pool_size = 6
 
     def sample(self, context):
