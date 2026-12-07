@@ -19,7 +19,7 @@ logger = logging.getLogger("holuwer.generate")
 
 # A pair is fair when (larger + 1) / (smaller + 1) is at most this value.
 # The +1 lets a zero pair with a small number.
-MAX_PAIR_RATIO = 10
+MAX_PAIR_RATIO = 50
 PAIRING_ATTEMPTS = 200
 # If the pool gives too few fair pairs, sample more facts, up to this many rounds.
 MAX_SAMPLING_ROUNDS = 5
